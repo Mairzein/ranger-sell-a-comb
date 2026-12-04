@@ -8,7 +8,7 @@ Entry for the [Sell a Comb to a Bald Man in One Line](https://make.fun/c/u-azaze
 
 The program writes one sales line to `/output/entry.txt` (not stdout). Entry 1:
 
-> The Executive Comb, $12 — for the man whose head is already perfect: shine like that deserves professional maintenance.
+> Premium snow shovel, $29 — for the gentleman in the Sahara who likes to be prepared for exactly one miracle a year.
 
 Run it with Node 22:
 
