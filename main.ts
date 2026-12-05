@@ -1,30 +1,24 @@
-// Sell a Comb to a Bald Man in One Line — Entry 2 (RANGER.CO / Budi, Divisi Code)
-// YANG BERUBAH: dari pasangan benda-untuk-TEMPAT-YANG-SALAH (snow shovel/Sahara)
-//   menjadi benda-yang-GAGAL-pada-satu-satunya-tugasnya (pembalikan peran:
-//   silent alarm clock untuk ayam jago — kamu yang membangunkan ayam jago).
-// Sumber strategi: strategi/Ain_Strategi_Batch_E2.md (baris E2, 105 karakter).
-// Sesi bersih: ditulis langsung di sesi ini, tanpa cp dari entry lain.
-// Brief judge: conviction dulu (benda + harga + alasan), tawa mendarat di kata-kata terakhir.
-// Program menulis SATU baris pitch ke
-// /output/entry.txt (BUKAN stdout). Gate make.fun: UTF-8, 1-199 karakter. Baris ini 105 karakter.
-// Di luar container grader, MAKEFUN_OUTPUT_DIR menggantikan /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Sell a Comb — Entry 3 All-in
+// YANG BERUBAH: dari peran-terbalik (silent alarm clock rooster — benda yang gagal
+// pada satu-satunya tugasnya) menjadi benda-untuk-MAKHLUK-YANG-TAK-BISA-MEMAKAINYA
+// (payung anti-air untuk ikan mas — pemakai yang mustahil memakai benda itu).
+// Tiga tangga = tiga SUDUT: tempat (E1) / peran (E2) / pemakai (E3).
+// Sumber strategi: strategi/Ain_Strategi_Batch_E2.md
+// Bounty: u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da ($2, GROWTH)
+// RANGER.CO — Divisi Code, Builder: Budi.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** Baris Entry 2 — jangan diubah tanpa kunci ulang Ain/Lili. */
-const ENTRY_LINE = "One silent alarm clock for your rooster, $15 — because for once in your life, sir, YOU get to wake IT up.";
+const ENTRY_LINE =
+  "A waterproof umbrella for a goldfish, $9 — keeps him perfectly dry in the rain he already lives in.";
 
-/** Direktori output grader; env hanya untuk uji lokal di luar container. */
 function outputDir(): string {
-  const override = process.env.MAKEFUN_OUTPUT_DIR;
-  if (override !== undefined && override.length > 0) return override;
-  return "/output";
+  return process.env.MAKEFUN_OUTPUT_DIR || "/output";
 }
 
-/** Tulis baris entry persis apa adanya (UTF-8, tanpa tambahan newline). */
 function writeEntry(line: string): void {
+  // Deterministik: tanpa newline tambahan, output byte-identik setiap run.
   const dir = outputDir();
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "entry.txt"), line, "utf8");
